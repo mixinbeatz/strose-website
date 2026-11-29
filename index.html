@@ -1758,39 +1758,69 @@
     if (match) match.classList.add('active');
     updateParishDevFundedUI(url);
   }
+  // The photos come from the same "Development Items" list the app uses (edited in
+  // the staff portal), so there is only one place to update. The section's heading
+  // text and its show/hide switch still live in siteContent/parishDevelopment.
+  function devItemsToPhotos(docs) {
+    const sv = (d, k) => (d.fields && d.fields[k] && d.fields[k].stringValue) || '';
+    const items = docs.map(d => {
+      const f = d.fields || {};
+      const done = sv(d, 'status') === 'funded';
+      const title = sv(d, 'title');
+      const imgs = ((f.images && f.images.arrayValue && f.images.arrayValue.values) || []).map(v => v.mapValue
+        ? { url: (v.mapValue.fields.url && v.mapValue.fields.url.stringValue) || '', funded: !!(v.mapValue.fields.funded && v.mapValue.fields.funded.booleanValue === true) }
+        : { url: v.stringValue || '', funded: false }).filter(i => i.url);
+      imgs.sort((a, b) => (a.funded === b.funded ? 0 : a.funded ? 1 : -1));
+      const out = [];
+      const mock = sv(d, 'mockupImageUrl');
+      if (mock) out.push({ url: mock, alt: title, funded: done });
+      imgs.forEach(i => out.push({ url: i.url, alt: title, funded: done || i.funded }));
+      const o = f.order ? (f.order.integerValue !== undefined ? f.order.integerValue : f.order.stringValue) : '';
+      return { order: parseInt(o, 10) || 999, done: done, photos: out };
+    }).filter(it => it.photos.length);
+    items.sort((a, b) => (a.done !== b.done ? (a.done ? 1 : -1) : a.order - b.order));
+    return [].concat.apply([], items.map(i => i.photos));
+  }
   async function loadParishDevOverrides() {
     const section = document.getElementById('parish-development');
     try {
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/parishes/saint-rose-anthem/siteContent/parishDevelopment?key=${API_KEY}`);
+      const base = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/parishes/saint-rose-anthem/`;
+      const res = await fetch(`${base}siteContent/parishDevelopment?key=${API_KEY}`);
       const data = await res.json();
-      if (!data.fields) { if (section) section.style.display = 'none'; return; }
-      const status = data.fields.status?.stringValue || 'active';
-      if (status === 'hidden') { if (section) section.style.display = 'none'; return; }
+      const fields = data.fields || {};
+      if ((fields.status && fields.status.stringValue) === 'hidden') { if (section) section.style.display = 'none'; return; }
 
-      const eyebrow = data.fields.textEyebrow?.stringValue;
-      const title = data.fields.textTitle?.stringValue;
-      const body = data.fields.textBody?.stringValue;
+      const eyebrow = fields.textEyebrow && fields.textEyebrow.stringValue;
+      const title = fields.textTitle && fields.textTitle.stringValue;
+      const body = fields.textBody && fields.textBody.stringValue;
       if (eyebrow) document.getElementById('parish-dev-text-eyebrow').textContent = eyebrow;
       if (title) document.getElementById('parish-dev-text-title').innerHTML = esc(title).replace(/\n/g, '<br>');
       if (body) document.getElementById('parish-dev-text-body').textContent = body;
 
-      if (status === 'funded') {
-        if (section) section.style.display = '';
+      let photos = null;
+      try {
+        const dr = await fetch(`${base}developmentOpportunities?key=${API_KEY}&pageSize=50`);
+        if (dr.ok) { const dd = await dr.json(); photos = devItemsToPhotos(dd.documents || []); }
+      } catch (e) { photos = null; }
+      // Only if the list could not be loaded at all: fall back to the old stored gallery.
+      if (photos === null) {
+        try { photos = JSON.parse((fields.photosJson && fields.photosJson.stringValue) || '[]'); } catch (e) { photos = []; }
+      }
+      if (photos.length === 0) { if (section) section.style.display = 'none'; return; }
+      if (section) section.style.display = '';
+
+      // Everything funded: show the thank-you panel instead of the gallery.
+      if (photos.every(p => p.funded)) {
         document.getElementById('parish-dev-active-content').style.display = 'none';
         document.getElementById('parish-dev-funded-content').style.display = 'block';
-        const fTitle = data.fields.fundedTitle?.stringValue;
-        const fBody = data.fields.fundedBody?.stringValue;
+        const fTitle = fields.fundedTitle && fields.fundedTitle.stringValue;
+        const fBody = fields.fundedBody && fields.fundedBody.stringValue;
         if (fTitle) document.getElementById('parish-dev-funded-title').textContent = fTitle;
         if (fBody) document.getElementById('parish-dev-funded-body').textContent = fBody;
         return;
       }
 
-      let photos = [];
-      try { photos = JSON.parse(data.fields.photosJson?.stringValue || '[]'); } catch(e) { photos = []; }
-      if (photos.length === 0) { if (section) section.style.display = 'none'; return; }
-      if (section) section.style.display = '';
       parishDevPhotos = photos;
-
       const mainImg = document.getElementById('parish-dev-main-img');
       mainImg.src = safeImgSrc(photos[0].url);
       mainImg.alt = photos[0].alt || '';
