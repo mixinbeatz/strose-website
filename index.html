@@ -1809,16 +1809,8 @@
       if (photos.length === 0) { if (section) section.style.display = 'none'; return; }
       if (section) section.style.display = '';
 
-      // Everything funded: show the thank-you panel instead of the gallery.
-      if (photos.every(p => p.funded)) {
-        document.getElementById('parish-dev-active-content').style.display = 'none';
-        document.getElementById('parish-dev-funded-content').style.display = 'block';
-        const fTitle = fields.fundedTitle && fields.fundedTitle.stringValue;
-        const fBody = fields.fundedBody && fields.fundedBody.stringValue;
-        if (fTitle) document.getElementById('parish-dev-funded-title').textContent = fTitle;
-        if (fBody) document.getElementById('parish-dev-funded-body').textContent = fBody;
-        return;
-      }
+      // Everything funded: the whole section disappears from the page.
+      if (photos.every(p => p.funded)) { if (section) section.style.display = 'none'; return; }
 
       parishDevPhotos = photos;
       const mainImg = document.getElementById('parish-dev-main-img');
