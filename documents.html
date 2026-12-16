@@ -320,6 +320,13 @@ async function loadDocuments() {
     return;
   }
 
+  // The three parish councils keep their reports in the same place as the
+  // ministries (ministryDocuments/<councilId>/docs) but are not ministry records,
+  // so add them here. A council with no documents is hidden like any other group.
+  [['pastoralCouncil', 'Pastoral Council'], ['financeCouncil', 'Finance Council'], ['developmentCouncil', 'Development Council']].forEach(c => {
+    if (!ministries.some(m => m.id === c[0])) ministries.push({ id: c[0], name: c[1] });
+  });
+
   const groups = await Promise.all(ministries.map(async (m) => {
     try {
       const res = await fetch(`${BASE}/parishes/saint-rose-anthem/ministryDocuments/${encodeURIComponent(m.id)}/docs?key=${API_KEY}&orderBy=order&pageSize=50`);
