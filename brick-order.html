@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/analytics.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order an Engraved Brick — Saint Rose Philippine Duchesne</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Faustina:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #5C1A2E;
+    --burgundy-dark: #3D0F1E;
+    --burgundy-light: #7A2340;
+    --dusty-rose: #C17A8A;
+    --gold: #C9A84C;
+    --linen: #E8DDD0;
+    --sand: #F7F3EE;
+    --soil: #3D2B2B;
+    --white: #FFFFFF;
+    --success: #4A7C59;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Faustina', serif; background: var(--sand); color: var(--soil); overflow-x: hidden; }
+
+  .hero { background: var(--burgundy); background-image: radial-gradient(ellipse at 20% 50%, #7A2340 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, #3D0F1E 0%, transparent 50%); padding: 72px 40px; text-align: center; position: relative; overflow: hidden; z-index: 0; }
+  .hero-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; height: 500px; object-fit: contain; opacity: 0.14; z-index: -1; pointer-events: none; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .hero-title { font-family: 'Cinzel', serif; font-size: clamp(30px, 5vw, 48px); color: var(--linen); line-height: 1.2; margin-bottom: 16px; }
+  .hero-sub { font-size: 17px; color: rgba(232,221,208,0.85); max-width: 620px; margin: 0 auto; line-height: 1.7; }
+
+  .gold-divider { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+  .form-wrapper { background: var(--white); padding: 56px 24px; }
+  .form-section { max-width: 780px; margin: 0 auto; }
+  .form-sub { font-size: 15px; color: var(--dusty-rose); margin-bottom: 40px; line-height: 1.6; }
+  .form-block { margin-bottom: 40px; }
+  .form-block-title { font-family: 'Cinzel', serif; font-size: 16px; color: var(--burgundy); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--linen); letter-spacing: 0.5px; }
+  .form-block-sub { font-size: 13px; color: var(--dusty-rose); margin-top: -10px; margin-bottom: 18px; line-height: 1.6; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media(max-width:640px){
+    .form-grid,.form-grid-3{grid-template-columns:1fr;}
+    .hero{padding:56px 24px;}
+  }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dusty-rose); }
+  .form-label span { color: var(--danger, #8B2635); }
+  .form-input, .form-select, .form-textarea { padding: 13px 16px; border: 1.5px solid var(--linen); border-radius: 10px; font-family: 'Faustina', serif; font-size: 16px; color: var(--soil); background: var(--sand); outline: none; transition: border-color 0.2s, background 0.2s; width: 100%; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--burgundy); background: var(--white); }
+  .form-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  .radio-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .radio-item, .checkbox-item { display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--soil); cursor: pointer; }
+  .radio-item.stacked, .checkbox-item.stacked { align-items: flex-start; }
+  .radio-item input, .checkbox-item input { width: 18px; height: 18px; accent-color: var(--burgundy); cursor: pointer; flex-shrink: 0; }
+  .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  @media(max-width:640px){.checkbox-grid{grid-template-columns:1fr;}}
+
+  .child-card { background: var(--sand); border: 1.5px solid var(--linen); border-radius: 14px; padding: 20px; margin-bottom: 16px; position: relative; }
+  .child-card-title { font-family: 'Cinzel', serif; font-size: 13px; color: var(--burgundy); letter-spacing: 0.5px; margin-bottom: 14px; }
+  .child-remove-btn { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--dusty-rose); font-size: 13px; cursor: pointer; text-decoration: underline; }
+  .add-child-btn { width: 100%; padding: 14px; background: transparent; border: 1.5px dashed var(--linen); border-radius: 10px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.5px; color: var(--burgundy); cursor: pointer; transition: all 0.2s; }
+  .add-child-btn:hover { border-color: var(--burgundy); background: var(--sand); }
+  .add-child-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .policy-text { font-size: 13px; line-height: 1.7; color: var(--soil); background: var(--sand); border: 1px solid var(--linen); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  .indemnity-text { font-size: 13px; line-height: 1.7; color: var(--soil); background: var(--sand); border: 1px solid var(--linen); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+
+  .fee-box { background: var(--sand); border: 1.5px solid var(--gold); border-radius: 14px; padding: 22px; }
+  .fee-row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--soil); padding: 7px 0; }
+  .fee-row.total { border-top: 1px solid var(--linen); margin-top: 6px; padding-top: 12px; font-family: 'Cinzel', serif; font-size: 16px; color: var(--burgundy); }
+  .fee-note { font-size: 12px; color: var(--dusty-rose); margin-top: 12px; line-height: 1.6; }
+  .weshare-btn { display: inline-block; margin-top: 14px; padding: 13px 24px; background: var(--burgundy); color: var(--linen); border-radius: 10px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.5px; text-decoration: none; }
+  .weshare-btn:hover { background: var(--burgundy-light); }
+
+  .info-panel { background: var(--sand); border-left: 3px solid var(--gold); border-radius: 8px; padding: 16px 18px; font-size: 14px; line-height: 1.7; color: var(--soil); }
+
+  .submit-btn { width: 100%; padding: 20px; background: var(--burgundy); color: var(--linen); border: none; border-radius: 12px; font-family: 'Cinzel', serif; font-size: 17px; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+  .submit-btn:hover { background: var(--burgundy-light); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .success-screen { display: none; text-align: center; padding: 60px 32px; }
+  .success-icon { width: 80px; height: 80px; background: #EDF7F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 40px; }
+  .success-title { font-family: 'Cinzel', serif; font-size: 28px; color: var(--burgundy); margin-bottom: 12px; }
+  .success-sub { font-size: 16px; color: var(--soil); opacity: 0.75; line-height: 1.7; max-width: 500px; margin: 0 auto; }
+  .success-actions { margin-top: 28px; }
+  .success-link { display: inline-block; padding: 14px 28px; border: 1.5px solid var(--burgundy); border-radius: 10px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.5px; color: var(--burgundy); text-decoration: none; cursor: pointer; }
+  .success-link:hover { background: var(--sand); }
+
+  .footer { background: var(--burgundy-dark); padding: 40px; text-align: center; }
+  .footer-logo { font-family: 'Cinzel', serif; color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+  .footer-sub { font-size: 13px; color: rgba(232,221,208,0.4); }
+
+  .required { color: #8B2635; }
+  .error-msg { color: #8B2635; font-size: 13px; margin-top: 4px; display: none; text-align: center; }
+
+  .size-card { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1.5px solid var(--linen); border-radius:10px; background:var(--sand); cursor:pointer; margin-bottom:10px; }
+  .size-card.on { border-color: var(--burgundy); background: var(--white); }
+  .size-card input { margin-top:4px; accent-color: var(--burgundy); }
+  .size-name { font-size:16px; color: var(--soil); }
+  .size-meta { font-size:13px; color: var(--dusty-rose); }
+  .size-price { margin-left:auto; font-family:'Cinzel',serif; color: var(--burgundy); white-space:nowrap; }
+  .line-row { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+  .line-row .count { font-size:12px; color: var(--dusty-rose); min-width:44px; text-align:right; }
+  .closed-box, .done-box { background: var(--sand); border:1.5px solid var(--linen); border-radius:12px; padding:28px; text-align:center; line-height:1.7; }
+  .hp { position:absolute; left:-9999px; height:0; overflow:hidden; }
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<div class="hero">
+  <img class="hero-watermark" src="images/IHS.png" alt="" />
+  <div class="hero-eyebrow">Saint Rose Philippine Duchesne · Anthem, Arizona</div>
+  <h1 class="hero-title">Order an Engraved Brick</h1>
+  <p class="hero-sub" id="intro">Honor a loved one, mark a milestone or leave a lasting gift to our parish with an engraved brick.</p>
+</div>
+
+<div class="gold-divider"></div>
+
+<div class="form-wrapper">
+  <div class="form-section">
+    <div id="loading" class="form-sub">Loading...</div>
+    <div id="closed" class="closed-box" style="display:none;"></div>
+    <div id="done" class="done-box" style="display:none;"></div>
+
+    <form id="order-form" style="display:none;" onsubmit="return submitOrder(event)" novalidate>
+      <div class="form-block">
+        <div class="form-block-title">1. Choose a brick</div>
+        <div id="sizes"></div>
+        <div id="symbol-wrap" style="display:none;margin-top:14px;">
+          <div class="form-group"><label class="form-label" for="symbol">Symbol (optional)</label>
+            <select class="form-select" id="symbol"></select></div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="form-block-title">2. What should it say?</div>
+        <div class="form-block-sub" id="lines-sub">Spaces and punctuation count as characters.</div>
+        <div id="lines"></div>
+      </div>
+
+      <div class="form-block">
+        <div class="form-block-title">3. Your information</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label" for="f-name">Your name <span>*</span></label><input class="form-input" id="f-name" autocomplete="name" maxlength="150"></div>
+          <div class="form-group"><label class="form-label" for="f-email">Email <span>*</span></label><input class="form-input" id="f-email" type="email" autocomplete="email" maxlength="250"></div>
+          <div class="form-group"><label class="form-label" for="f-phone">Phone</label><input class="form-input" id="f-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="form-group"><label class="form-label" for="f-address">Mailing address</label><input class="form-input" id="f-address" autocomplete="street-address" maxlength="300"></div>
+          <div class="form-group form-full"><label class="form-label" for="f-notes">Anything else we should know?</label><textarea class="form-textarea" id="f-notes" maxlength="2000" placeholder="For example, who the brick honors or remembers."></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+
+      <div class="form-sub" id="instructions" style="margin-bottom:20px;"></div>
+      <div class="error-msg" id="err" style="margin-bottom:12px;"></div>
+      <button type="submit" class="submit-btn" id="submit-btn">Submit Brick Order</button>
+      <p class="form-sub" style="margin-top:16px;font-size:13px;">Ordering more than one brick? Submit the form again for each brick.</p>
+    </form>
+  </div>
+</div>
+
+<div class="footer" style="background:var(--burgundy-dark);padding:36px 24px;text-align:center;">
+  <div class="footer-logo">Saint Rose Philippine Duchesne</div>
+  <div class="footer-sub">Anthem, Arizona</div>
+</div>
+
+<script>
+  const API_KEY = 'AIzaSyBKjyHaRNkIjTV87zrhhvg6pBxarm3lcQ8';
+  const PROJECT_ID = 'saint-rose-anthem';
+  const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/parishes/saint-rose-anthem`;
+  const FALLBACK_PHONE = '6234659740';
+  let cfg = null, sizes = [], symbols = [], current = null;
+
+  function str(f, k) { return f && f[k] && f[k].stringValue != null ? f[k].stringValue : null; }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmtPhone(p) { const d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6) : p; }
+
+  function showClosed(msgPhone, msgEmail) {
+    const box = document.getElementById('closed');
+    box.textContent = '';
+    box.appendChild(el('p', null, 'Online brick ordering is not open yet. To order a brick, please call or email the parish office and we will get you a brick order form.'));
+    const p = msgPhone || FALLBACK_PHONE;
+    const a = el('a', null, fmtPhone(p)); a.href = 'tel:' + String(p).replace(/\D/g, '');
+    const line = el('p'); line.appendChild(a);
+    if (msgEmail) { line.appendChild(document.createTextNode('  ·  ')); const m = el('a', null, msgEmail); m.href = 'mailto:' + msgEmail; line.appendChild(m); }
+    box.appendChild(line);
+    box.style.display = 'block';
+  }
+
+  async function init() {
+    let f = null;
+    try {
+      const r = await fetch(`${BASE}/siteContent/brickOrders?key=${API_KEY}`);
+      if (r.ok) f = (await r.json()).fields || null;
+    } catch (e) {}
+    document.getElementById('loading').style.display = 'none';
+    if (!f || !(f.enabled && f.enabled.booleanValue === true)) { showClosed(str(f, 'contactPhone'), str(f, 'contactEmail')); return; }
+    cfg = { phone: str(f, 'contactPhone'), email: str(f, 'contactEmail') };
+    const intro = str(f, 'intro'); if (intro) document.getElementById('intro').textContent = intro;
+    document.getElementById('instructions').textContent = str(f, 'instructions') || '';
+    try { sizes = (JSON.parse(str(f, 'sizesJson') || '[]') || []).filter(s => s.enabled !== false && s.label); } catch (e) { sizes = []; }
+    try { symbols = (JSON.parse(str(f, 'symbolsJson') || '[]') || []).filter(s => s.enabled !== false && s.label); } catch (e) { symbols = []; }
+    if (!sizes.length) { showClosed(cfg.phone, cfg.email); return; }
+    renderSizes(); renderSymbols(); select(sizes[0].id);
+    document.getElementById('order-form').style.display = 'block';
+  }
+
+  function renderSizes() {
+    const wrap = document.getElementById('sizes'); wrap.textContent = '';
+    sizes.forEach(s => {
+      const lab = el('label', 'size-card'); lab.id = 'sc-' + s.id;
+      const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'size'; inp.value = s.id; inp.onchange = () => select(s.id);
+      const mid = el('div'); mid.appendChild(el('div', 'size-name', s.label));
+      mid.appendChild(el('div', 'size-meta', s.lines + (s.lines === 1 ? ' line' : ' lines') + ' of text, up to ' + s.chars + ' characters per line'));
+      lab.appendChild(inp); lab.appendChild(mid);
+      if (s.price) lab.appendChild(el('div', 'size-price', s.price));
+      wrap.appendChild(lab);
+    });
+  }
+  function renderSymbols() {
+    const wrap = document.getElementById('symbol-wrap'); if (!symbols.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    const sel = document.getElementById('symbol'); sel.textContent = '';
+    const none = el('option', null, 'Text only'); none.value = ''; sel.appendChild(none);
+    symbols.forEach(s => { const o = el('option', null, s.label + (s.price ? ' (' + s.price + ')' : '')); o.value = s.id; sel.appendChild(o); });
+  }
+  function select(id) {
+    current = sizes.find(s => s.id === id) || sizes[0];
+    document.querySelectorAll('.size-card').forEach(c => c.classList.toggle('on', c.id === 'sc-' + current.id));
+    const r = document.querySelector('input[name=size][value="' + current.id + '"]'); if (r) r.checked = true;
+    const old = Array.from(document.querySelectorAll('#lines input')).map(i => i.value);
+    const wrap = document.getElementById('lines'); wrap.textContent = '';
+    for (let i = 0; i < current.lines; i++) {
+      const row = el('div', 'line-row');
+      const inp = el('input', 'form-input'); inp.maxLength = current.chars; inp.placeholder = 'Line ' + (i + 1); inp.setAttribute('aria-label', 'Line ' + (i + 1));
+      if (old[i]) inp.value = old[i].slice(0, current.chars);
+      const cnt = el('span', 'count', inp.value.length + '/' + current.chars);
+      inp.oninput = () => { cnt.textContent = inp.value.length + '/' + current.chars; };
+      row.appendChild(inp); row.appendChild(cnt); wrap.appendChild(row);
+    }
+    document.getElementById('lines-sub').textContent = current.lines + ' lines, up to ' + current.chars + ' characters on each. Spaces and punctuation count as characters.';
+  }
+
+  async function submitOrder(ev) {
+    ev.preventDefault();
+    const err = document.getElementById('err'); err.style.display = 'none';
+    if (document.getElementById('f-website').value) return false;
+    const v = id => document.getElementById(id).value.trim();
+    const lines = Array.from(document.querySelectorAll('#lines input')).map(i => i.value.trim());
+    if (!lines.some(Boolean)) return fail('Please enter what the brick should say.');
+    if (!v('f-name')) return fail('Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) return fail('Please enter a valid email address.');
+    const btn = document.getElementById('submit-btn'); btn.disabled = true; btn.textContent = 'Sending...';
+    const symId = document.getElementById('symbol').value;
+    const sym = symbols.find(s => s.id === symId);
+    const fields = {
+      name: { stringValue: v('f-name') }, email: { stringValue: v('f-email') },
+      phone: { stringValue: v('f-phone') }, address: { stringValue: v('f-address') },
+      sizeId: { stringValue: current.id }, sizeLabel: { stringValue: current.label }, price: { stringValue: current.price || '' },
+      symbol: { stringValue: sym ? sym.label : '' },
+      engravingJson: { stringValue: JSON.stringify(lines) },
+      comments: { stringValue: v('f-notes') },
+      status: { stringValue: 'pending' }, source: { stringValue: 'website' },
+      submittedAt: { stringValue: new Date().toISOString() },
+    };
+    try {
+      const r = await fetch(`${BASE}/brickOrders?key=${API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+      if (!r.ok) throw new Error('bad status ' + r.status);
+      document.getElementById('order-form').style.display = 'none';
+      const d = document.getElementById('done'); d.textContent = '';
+      d.appendChild(el('h2', null, 'Thank you!')); d.lastChild.style.cssText = "font-family:'Cinzel',serif;color:var(--burgundy);margin-bottom:10px;";
+      d.appendChild(el('p', null, 'We received your brick order. The parish office will contact you at ' + v('f-email') + ' about the next steps.'));
+      d.style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Submit Brick Order';
+      return fail('Something went wrong sending your order. Please try again, or call the parish office at ' + fmtPhone((cfg && cfg.phone) || FALLBACK_PHONE) + '.');
+    }
+    return false;
+  }
+  function fail(msg) { const e = document.getElementById('err'); e.textContent = msg; e.style.display = 'block'; return false; }
+  init();
+</script>
+</body>
+</html>
