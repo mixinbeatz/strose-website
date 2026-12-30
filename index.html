@@ -873,72 +873,7 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-brand" href="index.html" aria-label="Saint Rose Philippine Duchesne home">
-    SAINT ROSE PHILIPPINE DUCHESNE
-    <span>ANTHEM · ARIZONA</span>
-  </a>
-  <div class="nav-links" id="navLinks">
-    <a href="welcome.html">Welcome</a>
-    <a href="#mass-times">Mass Times</a>
-    <a href="calendar.html">Calendar</a>
-    <a href="video.html">Video</a>
-    <a href="bulletin.html">Week at a Glance</a>
-    <a href="documents.html">Documents</a>
-    <a href="advertisers.html">Directory</a>
-    <!--
-      FORMS dropdown. To add a form, add ONE <a> line in each of these spots,
-      keeping the list identical everywhere:
-        1. this desktop menu (below)
-        2. the mobile "Forms" <details> further down in this file
-        3. calendar.html's desktop nav (it has no mobile menu)
-    -->
-    <div class="nav-forms">
-      <a href="#" onclick="return false;" aria-haspopup="true">Forms ▾</a>
-      <div class="nav-forms-menu">
-        <a href="parish-registration.html">Parish Registration</a>
-        <a href="faith-formation-registration.html">Faith Formation Registration</a>
-        <a href="youth-ministry-registration.html">Youth Ministry Registration</a>
-        <a href="funeral-planning-form.html">Funeral Planning Form</a>
-        <a href="advertise.html">Become an Advertiser</a>
-        <a href="delete-account.html">Delete My Account</a>
-      </div>
-    </div>
-    <a href="#app" class="nav-cta">Get the App</a>
-    <div style="position:relative;display:inline-block" onmouseenter="this.querySelector('.admin-dropdown').style.display='block'" onmouseleave="this.querySelector('.admin-dropdown').style.display='none'">
-      <a href="#" class="nav-admin" onclick="return false;">Admin ▾</a>
-      <div class="admin-dropdown" style="display:none;position:absolute;right:0;top:100%;background:#3D2B2B;border-radius:8px;padding:8px 0;min-width:160px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.3);">
-        <a href="https://portal.saintroseanthem.org" target="_blank" style="display:block;padding:10px 16px;color:#E8DDD0;font-size:13px;text-decoration:none;font-family:'Faustina',serif;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background=''">Parish Staff</a>
-      </div>
-    </div>
-  </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="welcome.html" onclick="toggleMenu()">Welcome</a>
-  <a href="#mass-times" onclick="toggleMenu()">Mass Times</a>
-  <a href="calendar.html" onclick="toggleMenu()">Calendar</a>
-  <a href="video.html" onclick="toggleMenu()">Video</a>
-  <a href="bulletin.html" onclick="toggleMenu()">Week at a Glance</a>
-  <a href="documents.html" onclick="toggleMenu()">Documents</a>
-  <a href="advertisers.html" onclick="toggleMenu()">Directory</a>
-  <!-- FORMS: keep this list identical to the desktop dropdown above / calendar.html -->
-  <details class="mobile-forms">
-    <summary>Forms</summary>
-    <a href="parish-registration.html" onclick="toggleMenu()">Parish Registration</a>
-    <a href="faith-formation-registration.html" onclick="toggleMenu()">Faith Formation Registration</a>
-    <a href="youth-ministry-registration.html" onclick="toggleMenu()">Youth Ministry Registration</a>
-    <a href="funeral-planning-form.html" onclick="toggleMenu()">Funeral Planning Form</a>
-    <a href="advertise.html" onclick="toggleMenu()">Become an Advertiser</a>
-    <a href="delete-account.html" onclick="toggleMenu()">Delete My Account</a>
-  </details>
-  <a href="#app" onclick="toggleMenu()">Get the App</a>
-  <div class="mobile-menu-divider"></div>
-  <a href="https://portal.saintroseanthem.org" target="_blank" class="mobile-menu-admin">Admin Portal</a>
-</div>
+<script src="nav.js" data-overlay></script>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -1288,22 +1223,6 @@
 </div>
 
 <script>
-  function toggleMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const btn = document.getElementById('hamburger');
-    menu.classList.toggle('open');
-    btn.classList.toggle('open');
-  }
-
-  // Close menu on outside click
-  document.addEventListener('click', (e) => {
-    const menu = document.getElementById('mobileMenu');
-    const btn = document.getElementById('hamburger');
-    if (!menu.contains(e.target) && !btn.contains(e.target)) {
-      menu.classList.remove('open');
-      btn.classList.remove('open');
-    }
-  });
 
   // In-page anchor links (e.g. "Visit" -> #location, "Get the App" -> #app).
   // Several sections below the fold get their height from Firestore content that

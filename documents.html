@@ -195,60 +195,7 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-brand" href="index.html" aria-label="Saint Rose Philippine Duchesne home">
-    SAINT ROSE PHILIPPINE DUCHESNE
-    <span>ANTHEM · ARIZONA</span>
-  </a>
-  <div class="nav-links">
-    <a href="welcome.html">Welcome</a>
-    <a href="index.html#mass-times">Mass Times</a>
-    <a href="calendar.html">Calendar</a>
-    <a href="video.html">Video</a>
-    <a href="bulletin.html">Week at a Glance</a>
-    <a href="documents.html" class="active">Documents</a>
-    <a href="advertisers.html">Directory</a>
-    <!-- FORMS dropdown — keep this list identical to index.html (desktop + mobile). Add a form as one <a> line. -->
-    <div class="nav-forms">
-      <a href="#" onclick="return false;" aria-haspopup="true">Forms ▾</a>
-      <div class="nav-forms-menu">
-        <a href="parish-registration.html">Parish Registration</a>
-        <a href="faith-formation-registration.html">Faith Formation Registration</a>
-        <a href="youth-ministry-registration.html">Youth Ministry Registration</a>
-        <a href="funeral-planning-form.html">Funeral Planning Form</a>
-        <a href="advertise.html">Become an Advertiser</a>
-        <a href="delete-account.html">Delete My Account</a>
-      </div>
-    </div>
-    <a href="index.html#app" class="nav-cta">Get the App</a>
-  </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="welcome.html" onclick="toggleMenu()">Welcome</a>
-  <a href="index.html#mass-times" onclick="toggleMenu()">Mass Times</a>
-  <a href="calendar.html" onclick="toggleMenu()">Calendar</a>
-  <a href="video.html" onclick="toggleMenu()">Video</a>
-  <a href="bulletin.html" onclick="toggleMenu()">Week at a Glance</a>
-  <a href="documents.html" class="active" onclick="toggleMenu()">Documents</a>
-  <a href="advertisers.html" onclick="toggleMenu()">Directory</a>
-  <!-- FORMS: keep this list identical to the desktop dropdown above / index.html. -->
-  <details class="mobile-forms">
-    <summary>Forms</summary>
-    <a href="parish-registration.html" onclick="toggleMenu()">Parish Registration</a>
-    <a href="faith-formation-registration.html" onclick="toggleMenu()">Faith Formation Registration</a>
-    <a href="youth-ministry-registration.html" onclick="toggleMenu()">Youth Ministry Registration</a>
-    <a href="funeral-planning-form.html" onclick="toggleMenu()">Funeral Planning Form</a>
-    <a href="advertise.html" onclick="toggleMenu()">Become an Advertiser</a>
-    <a href="delete-account.html" onclick="toggleMenu()">Delete My Account</a>
-  </details>
-  <a href="index.html#app" onclick="toggleMenu()">Get the App</a>
-  <div class="mobile-menu-divider"></div>
-  <a href="https://portal.saintroseanthem.org" target="_blank" class="mobile-menu-admin">Admin Portal</a>
-</div>
+<script src="nav.js" data-overlay></script>
 
 <!-- HERO -->
 <div class="hero" style="position:relative;">
@@ -272,18 +219,6 @@ const API_KEY = 'AIzaSyBKjyHaRNkIjTV87zrhhvg6pBxarm3lcQ8';
 const PROJECT_ID = 'saint-rose-anthem';
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 
-function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('open');
-}
-document.addEventListener('click', (e) => {
-  const menu = document.getElementById('mobileMenu');
-  const btn = document.getElementById('hamburger');
-  if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-    menu.classList.remove('open');
-    btn.classList.remove('open');
-  }
-});
 
 function gf(doc, key) {
   const f = doc.fields?.[key];
