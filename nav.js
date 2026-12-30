@@ -45,7 +45,8 @@
     '#site-nav .sn-print{background:none;border:1px solid rgba(201,168,76,.5);color:var(--sn-gold);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:12px}',
     '#site-nav .sn-print:hover{background:rgba(201,168,76,.15)}',
     '#site-nav .sn-forms{position:relative}',
-    '#site-nav .sn-forms>a{display:block}',
+    '#site-nav .sn-forms>a{display:flex;align-items:center;gap:6px}',
+    '#site-nav .sn-caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}',
     '#site-nav .sn-links .sn-forms-menu.sn-admin-menu{min-width:160px}',
     '#site-nav .sn-links .sn-admin-tab>a{color:rgba(232,221,208,.45);font-size:11px;letter-spacing:1px}',
     '#site-nav .sn-forms-menu{display:none;position:absolute;right:0;top:100%;min-width:210px;background:var(--sn-dark);border:1px solid rgba(201,168,76,.25);border-radius:8px;padding:6px 0;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.3)}',
@@ -81,10 +82,10 @@
 
   function link(t, h, active) { return '<a href="' + h + '"' + (active ? ' class="active"' : '') + '>' + t + '</a>'; }
   var desktop = tabs.map(function (t) { return link(t[0], t[1], t[2] && t[2] === page); }).join('') +
-    '<div class="sn-forms"><a href="#" onclick="return false;" aria-haspopup="true"' + (onForms ? ' class="active"' : '') + '>Forms ▾</a>' +
+    '<div class="sn-forms"><a href="#" onclick="return false;" aria-haspopup="true"' + (onForms ? ' class="active"' : '') + '>Forms<i class="sn-caret"></i></a>' +
     '<div class="sn-forms-menu">' + forms.map(function (f) { return link(f[0], f[1], f[1] === page); }).join('') + '</div></div>' +
     '<a href="' + home + '#app" class="sn-cta">Get the App</a>' +
-    '<div class="sn-forms sn-admin-tab"><a href="#" onclick="return false;" aria-haspopup="true">Admin ▾</a>' +
+    '<div class="sn-forms sn-admin-tab"><a href="#" onclick="return false;" aria-haspopup="true">Admin<i class="sn-caret"></i></a>' +
     '<div class="sn-forms-menu sn-admin-menu"><a href="https://portal.saintroseanthem.org" target="_blank" rel="noopener">Parish Staff</a></div></div>';
   var mobile = tabs.map(function (t) { return link(t[0], t[1], t[2] && t[2] === page); }).join('') +
     '<details' + (onForms ? ' open' : '') + '><summary>Forms</summary>' + forms.map(function (f) { return link(f[0], f[1], f[1] === page); }).join('') + '</details>' +
